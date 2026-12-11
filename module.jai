@@ -32,7 +32,7 @@ json_append_value :: (builder: *String_Builder, val: $T, indent_char := "\t", ig
 
 // This function is useful if you have a JSON template string and just want to
 // safely insert a value without having to replicate the full json structure in Jai.
-// The return value does NOT include quotes around the string.
+// The return value includes quotes around the string.
 //
 // Example:
 // JSON_TEMPLATE :: #string END
@@ -42,7 +42,7 @@ json_append_value :: (builder: *String_Builder, val: $T, indent_char := "\t", ig
 // 			"structure": {
 // 				"for_a_stupid_api": {
 // 					"that_needs": [
-// 						{"a_deeply_nested_value": "%1"}
+// 						{"a_deeply_nested_value": %1}
 // 					]
 // 				}
 // 			}

@@ -251,4 +251,26 @@ main :: () {
 
     log("Report after messages:");
     report_memory_leaks();
+
+    {
+        JSON_TEMPLATE :: #string END
+{"value": %1}
+END
+        Value :: struct {
+            value: string;
+        }
+        my_unsafe_value := "say \"hi\" \\o/";
+        escaped_value := json_escape_string(my_unsafe_value);
+        defer free(escaped_value);
+        json_str := tprint(JSON_TEMPLATE, escaped_value);
+
+        success, result := json_parse_string(json_str, Value);
+        defer free(result.value);
+        assert(success, "Could not parse the filled-in template: %", json_str);
+        assert(result.value == my_unsafe_value, "Expected the value %, got %", my_unsafe_value, result.value);
+        reset_temporary_storage();
+    }
+
+    log("Report after json_escape_string:");
+    report_memory_leaks();
 }
