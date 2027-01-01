@@ -275,6 +275,7 @@ get_as :: (val: JSON_Value, $T: Type) -> T {
 parse_value :: (to_parse: string) -> JSON_Value, remainder: string, success: bool {
 	result: JSON_Value;
 	remainder := trim_left(to_parse, WHITESPACE_CHARS);
+	if !remainder return .{}, remainder, false;
 	success := false;
 	if remainder[0] == {
 		case #char "n";
@@ -358,7 +359,7 @@ parse_object :: (str: string) -> result: JSON_Object, remainder: string, success
 
 	table_resize(*result, 32);
 	while true {
-		if remainder[0] != #char "\""	return result, remainder, false;
+		if !remainder || remainder[0] != #char "\""	return result, remainder, false;
 
 		key: string;
 		value: JSON_Value;

@@ -123,6 +123,9 @@ main :: () {
         success, result = json_parse_string("[\"missing_close_bracket\"");
         assert(!success);
         json_free(result);
+        success, result = json_parse_string("[\"missing_close_bracket_but_with_a_comma\",");
+        assert(!success);
+        json_free(result);
         success, result = json_parse_string("\"");
         assert(!success);
         json_free(result);
@@ -132,7 +135,16 @@ main :: () {
         success, result = json_parse_string("{");
         assert(!success);
         json_free(result);
-        success, result = json_parse_string("{\"missing_close_paren\"");
+        success, result = json_parse_string("{\"missing_close_curly\"");
+        assert(!success);
+        json_free(result);
+        success, result = json_parse_string("{\"missing_value\":");
+        assert(!success);
+        json_free(result);
+        success, result = json_parse_string("   ");
+        assert(!success);
+        json_free(result);
+        success, result = json_parse_string("{\"truncated_object\":1,");
         assert(!success);
         json_free(result);
     }
